@@ -1,0 +1,34 @@
+using System.Numerics;
+using SJR.NeoVeldrid.ShadersSourceGenerator;
+using System.Runtime.InteropServices;
+
+namespace {{ shader_generation_config.namespace }}
+{
+	public interface IVertextStream : IGpuData;
+
+	public partial class {{shader_generation_config.class_name}}
+	{
+	{{~ for s in shaders ~}}
+		/// <summary>
+		/// Source: <c>{{s.file_name}}</c>
+		/// </summary>
+		[StructLayout(LayoutKind.Sequential, Pack = 1)]
+		public readonly struct {{ s.name }} : IVertextStream
+		{
+		{{~ for k in s.fields ~}}
+			public readonly {{ k.type }} {{ k.name }};
+		{{~ end ~}}
+
+			public static uint SizeInBytes { get; } = {{ s.size_in_bytes }};
+
+			public {{ s.name }}({{~ for f in s.fields ~}}{{ f.type }} {{ f.name }}{{ if !for.last }}, {{~ end ~}}{{~ end ~}})
+			{
+		{{~ for f in s.fields ~}}
+				this.{{ f.name }} = {{ f.name }};
+		{{~ end ~}}
+			}
+		}
+
+	{{~ end ~}}
+	}
+}

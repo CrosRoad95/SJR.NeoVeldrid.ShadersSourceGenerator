@@ -1,0 +1,65 @@
+using System;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using SJR.NeoVeldrid.ShadersSourceGenerator;
+using System.Runtime.InteropServices;
+
+namespace {{ shader_generation_config.namespace }}
+{
+	public interface IStruct : IGpuData
+	{
+        static abstract uint SelfSizeInBytes { get; }
+	}
+
+	public partial class {{shader_generation_config.class_name}}
+	{
+	{{~ for a in inline_arrays ~}}
+		[InlineArray({{ a.size }})]
+		public struct {{ a.name }}
+		{
+			private {{ a.element_type }} element0;
+		}
+
+	{{~ end ~}}
+
+	{{~ for s in structs ~}}
+		/// <summary>
+		/// Original type: <c>{{s.original_type_reflection}}({{s.original_type}})</c><br/>
+		/// Source: <c>{{s.file_name}}.{{s.file_extension}}</c>
+		/// </summary>
+		[StructLayout(LayoutKind.Sequential, Pack = 1)]
+		public readonly struct {{ s.name }} : IStruct
+		{
+		{{~ for f in s.fields ~}}
+			{{~ if f.array_size > 0 ~}}
+			public readonly {{ f.type }}Array{{ f.array_size }} {{ f.name }};
+			{{~ else ~}}
+			public readonly {{ f.type }} {{ f.name }};
+			{{~ end ~}}
+		{{~ end ~}}
+
+			public static uint SizeInBytes { get; } = {{ s.size_in_bytes }};
+			public static uint SelfSizeInBytes { get; } = {{ s.self_size_in_bytes }};
+
+			public {{ s.name }}({{~ for f in s.fields ~}}{{~ if f.array_size > 0 ~}}ReadOnlySpan<{{ f.type }}> {{ f.name }}{{~ else ~}}{{ f.type }} {{ f.name }}{{~ end ~}}{{~ if !for.last }}, {{ end ~}}{{~ end ~}})
+			{
+			{{~ for f in s.fields ~}}
+				{{~ if f.array_size > 0 ~}}
+				if ({{ f.name }}.Length != {{ f.array[0] }})
+					throw new ArgumentException("Expected {{ f.array[0] }} elements", nameof({{ f.name }}));
+
+				this.{{ f.name }} = new {{ f.type }}Array{{ f.array_size }}();
+
+				for (int i = 0; i < {{ f.array[0] }}; i++)
+					this.{{ f.name }}[i] = {{ f.name }}[i];
+
+				{{~ else ~}}
+				this.{{ f.name }} = {{ f.name }};
+				{{~ end ~}}
+			{{~ end ~}}
+			}
+		}
+
+	{{~ end ~}}
+	}
+}

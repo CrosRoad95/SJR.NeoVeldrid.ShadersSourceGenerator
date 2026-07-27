@@ -1,0 +1,502 @@
+{
+    "entryPoints" : [
+        {
+            "name" : "main",
+            "mode" : "vert"
+        }
+    ],
+    "types" : {
+        "_12" : {
+            "name" : "gl_PerVertex",
+            "members" : [
+                {
+                    "name" : "gl_Position",
+                    "type" : "vec4"
+                },
+                {
+                    "name" : "gl_PointSize",
+                    "type" : "float"
+                },
+                {
+                    "name" : "gl_ClipDistance",
+                    "type" : "float",
+                    "array" : [
+                        1
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ]
+                },
+                {
+                    "name" : "gl_CullDistance",
+                    "type" : "float",
+                    "array" : [
+                        1
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ]
+                }
+            ]
+        },
+        "_32" : {
+            "name" : "ScalarUniformBlock",
+            "members" : [
+                {
+                    "name" : "scalarValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_36" : {
+            "name" : "VectorUniformBlock",
+            "members" : [
+                {
+                    "name" : "vector2Value",
+                    "type" : "vec2",
+                    "offset" : 0
+                },
+                {
+                    "name" : "vector3Value",
+                    "type" : "vec3",
+                    "offset" : 16
+                },
+                {
+                    "name" : "vector4Value",
+                    "type" : "vec4",
+                    "offset" : 32
+                }
+            ]
+        },
+        "_42" : {
+            "name" : "MatrixUniformBlock",
+            "members" : [
+                {
+                    "name" : "matrix2Value",
+                    "type" : "mat2",
+                    "offset" : 0,
+                    "matrix_stride" : 16
+                },
+                {
+                    "name" : "matrix3Value",
+                    "type" : "mat3",
+                    "offset" : 32,
+                    "matrix_stride" : 16
+                },
+                {
+                    "name" : "matrix4Value",
+                    "type" : "mat4",
+                    "offset" : 80,
+                    "matrix_stride" : 16
+                }
+            ]
+        },
+        "_49" : {
+            "name" : "ArrayUniformBlock",
+            "members" : [
+                {
+                    "name" : "floatArray",
+                    "type" : "float",
+                    "array" : [
+                        4
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ],
+                    "offset" : 0,
+                    "array_stride" : 16
+                },
+                {
+                    "name" : "vectorArray",
+                    "type" : "vec4",
+                    "array" : [
+                        8
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ],
+                    "offset" : 64,
+                    "array_stride" : 16
+                }
+            ]
+        },
+        "_52" : {
+            "name" : "SimpleValueStruct",
+            "members" : [
+                {
+                    "name" : "simpleValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_53" : {
+            "name" : "SimpleStructUniformBlock",
+            "members" : [
+                {
+                    "name" : "simpleStruct",
+                    "type" : "_52",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_56" : {
+            "name" : "SimpleStructWithValueUniform",
+            "members" : [
+                {
+                    "name" : "simpleStruct",
+                    "type" : "_52",
+                    "offset" : 0
+                },
+                {
+                    "name" : "value",
+                    "type" : "float",
+                    "offset" : 16
+                }
+            ]
+        },
+        "_59" : {
+            "name" : "MixedValueStruct",
+            "members" : [
+                {
+                    "name" : "mixedFloat",
+                    "type" : "float",
+                    "offset" : 0
+                },
+                {
+                    "name" : "mixedVector",
+                    "type" : "vec2",
+                    "offset" : 8
+                },
+                {
+                    "name" : "mixedColor",
+                    "type" : "vec4",
+                    "offset" : 16
+                },
+                {
+                    "name" : "mixedMatrix",
+                    "type" : "mat4",
+                    "offset" : 32,
+                    "matrix_stride" : 16
+                }
+            ]
+        },
+        "_60" : {
+            "name" : "MixedStructUniformBlock",
+            "members" : [
+                {
+                    "name" : "mixedStruct",
+                    "type" : "_59",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_63" : {
+            "name" : "NestedInnerStruct",
+            "members" : [
+                {
+                    "name" : "nestedInnerValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_64" : {
+            "name" : "NestedOuterStruct",
+            "members" : [
+                {
+                    "name" : "nestedInner",
+                    "type" : "_63",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_65" : {
+            "name" : "NestedStructUniformBlock",
+            "members" : [
+                {
+                    "name" : "nestedStruct",
+                    "type" : "_64",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_68" : {
+            "name" : "ArrayElementStruct",
+            "members" : [
+                {
+                    "name" : "elementValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_71" : {
+            "name" : "StructArrayUniformBlock",
+            "members" : [
+                {
+                    "name" : "elements",
+                    "type" : "_68",
+                    "array" : [
+                        16
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ],
+                    "offset" : 0,
+                    "array_stride" : 16
+                }
+            ]
+        },
+        "_75" : {
+            "name" : "ArrayContainerStruct",
+            "members" : [
+                {
+                    "name" : "values",
+                    "type" : "float",
+                    "array" : [
+                        8
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ],
+                    "offset" : 0,
+                    "array_stride" : 16
+                }
+            ]
+        },
+        "_76" : {
+            "name" : "StructArrayMemberUniformBlock",
+            "members" : [
+                {
+                    "name" : "arrayContainer",
+                    "type" : "_75",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_79" : {
+            "name" : "DeepLevelThreeStruct",
+            "members" : [
+                {
+                    "name" : "deepValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_80" : {
+            "name" : "DeepLevelTwoStruct",
+            "members" : [
+                {
+                    "name" : "deepChild",
+                    "type" : "_79",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_81" : {
+            "name" : "DeepLevelOneStruct",
+            "members" : [
+                {
+                    "name" : "deepChild",
+                    "type" : "_80",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_82" : {
+            "name" : "DeepNestedUniformBlock",
+            "members" : [
+                {
+                    "name" : "deepRoot",
+                    "type" : "_81",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_85" : {
+            "name" : "DescriptorSetThreeUniformBlock",
+            "members" : [
+                {
+                    "name" : "setThreeValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_88" : {
+            "name" : "DescriptorSetFourUniformBlock",
+            "members" : [
+                {
+                    "name" : "setFourValue",
+                    "type" : "float",
+                    "offset" : 0
+                }
+            ]
+        },
+        "_92" : {
+            "name" : "DescriptorSetFiveBuffer",
+            "members" : [
+                {
+                    "name" : "data",
+                    "type" : "uint",
+                    "array" : [
+                        0
+                    ],
+                    "array_size_is_literal" : [
+                        true
+                    ],
+                    "offset" : 0,
+                    "array_stride" : 4
+                }
+            ]
+        }
+    },
+    "inputs" : [
+        {
+            "type" : "vec2",
+            "name" : "inPosition",
+            "location" : 0
+        },
+        {
+            "type" : "vec4",
+            "name" : "inColor",
+            "location" : 1
+        }
+    ],
+    "outputs" : [
+        {
+            "type" : "vec4",
+            "name" : "outColor",
+            "location" : 0
+        }
+    ],
+    "textures" : [
+        {
+            "type" : "sampler2D",
+            "name" : "descriptorSetFiveTexture",
+            "set" : 5,
+            "binding" : 1
+        }
+    ],
+    "separate_images" : [
+        {
+            "type" : "texture2D",
+            "name" : "descriptorSetFiveImage",
+            "set" : 5,
+            "binding" : 3
+        }
+    ],
+    "separate_samplers" : [
+        {
+            "type" : "sampler",
+            "name" : "descriptorSetFiveSampler",
+            "set" : 5,
+            "binding" : 2
+        }
+    ],
+    "ssbos" : [
+        {
+            "type" : "_92",
+            "name" : "DescriptorSetFiveBuffer",
+            "block_size" : 0,
+            "set" : 5,
+            "binding" : 0
+        }
+    ],
+    "ubos" : [
+        {
+            "type" : "_32",
+            "name" : "ScalarUniformBlock",
+            "block_size" : 4,
+            "set" : 0,
+            "binding" : 0
+        },
+        {
+            "type" : "_36",
+            "name" : "VectorUniformBlock",
+            "block_size" : 48,
+            "set" : 0,
+            "binding" : 1
+        },
+        {
+            "type" : "_42",
+            "name" : "MatrixUniformBlock",
+            "block_size" : 144,
+            "set" : 0,
+            "binding" : 2
+        },
+        {
+            "type" : "_49",
+            "name" : "ArrayUniformBlock",
+            "block_size" : 192,
+            "set" : 0,
+            "binding" : 3
+        },
+        {
+            "type" : "_53",
+            "name" : "SimpleStructUniformBlock",
+            "block_size" : 4,
+            "set" : 1,
+            "binding" : 0
+        },
+        {
+            "type" : "_56",
+            "name" : "SimpleStructWithValueUniform",
+            "block_size" : 20,
+            "set" : 1,
+            "binding" : 1
+        },
+        {
+            "type" : "_60",
+            "name" : "MixedStructUniformBlock",
+            "block_size" : 96,
+            "set" : 1,
+            "binding" : 2
+        },
+        {
+            "type" : "_65",
+            "name" : "NestedStructUniformBlock",
+            "block_size" : 4,
+            "set" : 1,
+            "binding" : 3
+        },
+        {
+            "type" : "_71",
+            "name" : "StructArrayUniformBlock",
+            "block_size" : 256,
+            "set" : 1,
+            "binding" : 4
+        },
+        {
+            "type" : "_76",
+            "name" : "StructArrayMemberUniformBlock",
+            "block_size" : 128,
+            "set" : 1,
+            "binding" : 5
+        },
+        {
+            "type" : "_82",
+            "name" : "DeepNestedUniformBlock",
+            "block_size" : 4,
+            "set" : 2,
+            "binding" : 0
+        },
+        {
+            "type" : "_85",
+            "name" : "DescriptorSetThreeUniformBlock",
+            "block_size" : 4,
+            "set" : 3,
+            "binding" : 0
+        },
+        {
+            "type" : "_88",
+            "name" : "DescriptorSetFourUniformBlock",
+            "block_size" : 4,
+            "set" : 4,
+            "binding" : 0
+        }
+    ]
+}

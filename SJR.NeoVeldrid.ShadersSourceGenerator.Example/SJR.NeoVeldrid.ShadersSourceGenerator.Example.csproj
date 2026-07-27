@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SJR.NeoVeldrid.ShadersSourceGenerator\SJR.NeoVeldrid.ShadersSourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="true" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<ProjectDirProperty>$(MSBuildProjectDirectory)</ProjectDirProperty>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<CompilerVisibleProperty Include="ProjectDirProperty" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ShaderFiles Include="Assets\Shaders\**\*.vert" />
+		<ShaderFiles Include="Assets\Shaders\**\*.frag" />
+		<ShaderFiles Include="Assets\Shaders\**\*.comp" />
+	</ItemGroup>
+
+	<Target Name="CompileShaders" BeforeTargets="CoreCompile" Inputs="@(ShaderFiles)" Outputs="@(ShaderFiles->'Assets\Shaders\Compiled\%(RecursiveDir)%(Filename)%(Extension).json')">
+
+		<!-- Create output directories -->
+		<MakeDir Directories="Assets\Shaders\Compiled\%(ShaderFiles.RecursiveDir)" />
+
+		<!-- Compile SPIR-V WITH debug info (IMPORTANT) -->
+		<Exec Command="glslc &quot;%(ShaderFiles.FullPath)&quot; -g -O0 -fshader-stage=vertex -o &quot;Assets\Shaders\Compiled\%(ShaderFiles.RecursiveDir)%(ShaderFiles.Filename)%(ShaderFiles.Extension).spv&quot;" />
+
+		<!-- Reflection (now can include OpLine data if present) -->
+		<Exec Command="spirv-cross &quot;Assets\Shaders\Compiled\%(ShaderFiles.RecursiveDir)%(ShaderFiles.Filename)%(ShaderFiles.Extension).spv&quot; --reflect --output &quot;Assets\Shaders\Compiled\%(ShaderFiles.RecursiveDir)%(ShaderFiles.Filename)%(ShaderFiles.Extension).json&quot;" />
+
+	</Target>
+
+	<ItemGroup>
+		<AdditionalFiles Include="Assets\**\*" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Assets\Shaders\" />
+	</ItemGroup>
+
+</Project>

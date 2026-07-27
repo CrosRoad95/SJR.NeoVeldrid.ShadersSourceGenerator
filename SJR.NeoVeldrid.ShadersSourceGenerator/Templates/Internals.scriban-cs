@@ -1,0 +1,151 @@
+namespace SJR.NeoVeldrid.ShadersSourceGenerator
+{
+    public interface IGpuData
+    {
+        static abstract uint SizeInBytes { get; }
+    }
+}
+/*namespace Generated
+{
+    namespace Resources
+    {
+        public interface IUBOBuffer : Internal.IBindable, IDisposable;
+
+        public sealed class UBOBuffer<T> : IUBOBuffer where T: unmanaged, Internal.IUniform {
+            public NeoVeldrid.BindableResource BindableResource => DeviceBuffer;
+            private NeoVeldrid.DeviceBuffer DeviceBuffer { get; }
+
+            public UBOBuffer(NeoVeldrid.DeviceBuffer deviceBuffer){
+                DeviceBuffer = deviceBuffer;
+            }
+
+            public void SetData(NeoVeldrid.GraphicsDevice gd, T data)
+            {
+                gd.UpdateBuffer(DeviceBuffer, 0, data);
+            }
+
+            public void SetData(NeoVeldrid.CommandList commandList, T data)
+            {
+                commandList.UpdateBuffer(DeviceBuffer, 0, data);
+            }
+
+            public void Dispose()
+            {
+                DeviceBuffer.Dispose();
+            }
+
+            public static implicit operator NeoVeldrid.DeviceBuffer(UBOBuffer<T> buffer) => buffer.DeviceBuffer;
+        }
+
+        public sealed class BindableSampler : Internal.IBindable {
+            public NeoVeldrid.BindableResource BindableResource => Sampler;
+            private NeoVeldrid.Sampler Sampler { get; }
+
+            public BindableSampler(NeoVeldrid.Sampler sampler){
+                Sampler = sampler;
+            }
+        }
+
+        public sealed class BindableTexture : Internal.IBindable {
+            public NeoVeldrid.BindableResource BindableResource => Texture;
+            public NeoVeldrid.Texture Texture { get; }
+
+            public BindableTexture(NeoVeldrid.Texture texture){
+                Texture = texture;
+            }
+        }
+    }
+
+    namespace Internal {
+
+        public interface IGPUData
+        {
+            static abstract uint SizeInBytes { get; }
+        }
+
+        public interface IStruct : IGPUData;
+
+        public interface IBindable {
+            NeoVeldrid.BindableResource BindableResource { get; }
+        }
+
+        public interface IBinding
+        {
+            string Name { get; }
+        }
+
+        public interface IUBO : IBindable
+        {
+            static abstract uint Size { get; }
+        }
+
+        public interface IUniform {
+            static abstract uint Size { get; }
+        }
+
+        public interface IVertexShader
+        {
+            static abstract string DataFilePath { get; }
+            static abstract string Name { get; }
+            static abstract string Entrypoint { get; }
+            static abstract Internal.IBinding[] Bindings { get; }
+            static abstract NeoVeldrid.VertexElementDescription[] VertexElements { get; }
+            static abstract byte[] GetData();
+        }
+
+        public interface IFragmentShader
+        {
+            static abstract string DataFilePath { get; }
+            static abstract string Name { get; }
+            static abstract string Entrypoint { get; }
+            static abstract Internal.IBinding[] Bindings { get; }
+            static abstract byte[] GetData();
+        }
+
+        public struct UBO : IBinding
+        {
+            public string Name { get; }
+            public uint Size { get; }
+
+            public UBO(string name, uint size)
+            {
+                Name = name;
+                Size = size;
+            }
+        }
+
+        public struct Sampler : IBinding
+        {
+            public string Name { get; }
+            public string Type;
+
+            public Sampler(string name, string type)
+            {
+                Name = name;
+                Type = type;
+            }
+        }
+
+        public struct Image : IBinding
+        {
+            public string Name { get; }
+            public string Type;
+
+            public Image(string name, string type)
+            {
+                Name = name;
+                Type = type;
+            }
+        }
+    }
+}
+
+namespace VoxelGame.SourceGenerators
+{
+    public interface IRenderPassFactory<T>
+    {
+        void Initialize();
+        internal static abstract T Create(NeoVeldrid.Framebuffer framebuffer, VoxelGame.Rendering.RenderPasses.Inputs inputs);
+    }
+}
+*/

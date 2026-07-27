@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SJR.NeoVeldrid.ShadersSourceGenerator.Example/SJR.NeoVeldrid.ShadersSourceGenerator.Example.csproj" />
+  <Project Path="SJR.NeoVeldrid.ShadersSourceGenerator.Tests/SJR.NeoVeldrid.ShadersSourceGenerator.Tests.csproj" Id="097a13d3-e72a-4dce-8a0d-8131c339d6a3" />
+  <Project Path="SJR.NeoVeldrid.ShadersSourceGenerator/SJR.NeoVeldrid.ShadersSourceGenerator.csproj" />
+</Solution>
